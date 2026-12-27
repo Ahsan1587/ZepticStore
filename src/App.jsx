@@ -7,6 +7,7 @@ import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
 import MyOrders from "./pages/MyOrders";
 import ProductDetails from "./pages/ProductDetails";
+import NotFound from "./pages/NotFound";
 import {
   AboutUs,
   Contact,
@@ -65,6 +66,7 @@ function App() {
               </ProtectedRoute>
             }
           />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />
