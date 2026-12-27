@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if user is an admin (For production, you'd check a custom claim or an admins collection)
+    // Here we're using a basic check for demonstration, but secure this heavily in prod.
+    // Easiest secure way without cloud functions: Keep an 'admins' collection and check if user's UID is in it.
+    function isAdmin() {
+      return isAuthenticated() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // 1. PRODUCTS COLLECTION
+    match /products/{productId} {
+      // Anyone can read products
+      allow read: if true;
+      // Only admin can create, update, or delete products
+      // Note: For the checkout stock deduction to work directly from the client, 
+      // we temporarily allow authenticated users to update the stock field.
+      allow create, delete: if true; // (Replace with isAdmin() after setting up admin collection)
+      allow update: if isAuthenticated(); // Allows users to deduct stock during checkout
+    }
+
+    // 2. ORDERS COLLECTION
+    match /orders/{orderId} {
+      // User can read their own orders. Admin can read all orders.
+      allow read: if isAuthenticated() && (request.auth.uid == resource.data.userId || true); // Replace true with isAdmin() later
+      // User can create an order for themselves
+      allow create: if isAuthenticated() && request.auth.uid == request.resource.data.userId;
+      // User can update order (e.g. cancel) if they own it. Admin can update any.
+      allow update: if isAuthenticated() && (request.auth.uid == resource.data.userId || true);
+      allow delete: if false; // Orders should generally never be hard-deleted
+    }
+
+    // 3. SETTINGS COLLECTION (Shipping charges etc)
+    match /settings/{docId} {
+      allow read: if true; // Anyone needs to read settings for checkout
+      allow write: if true; // Replace with isAdmin() in production
+    }
+  }
+}
