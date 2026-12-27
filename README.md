@@ -1,16 +1,44 @@
-# React + Vite
+# ZepticStore
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A complete ecommerce store built with React and Firebase, made for selling any kind of product, not just electronics.
 
-Currently, two official plugins are available:
+**Live website:** https://zepticstore.web.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Product listing with search, categories and discount badges
+- Product detail page with WhatsApp order button
+- Shopping cart with quantity control
+- Checkout with Cash on Delivery
+- Customer login and sign up with email or Google
+- Forgot password with email reset link
+- Order tracking for customers
+- Admin dashboard to add, edit and delete products
+- Admin order management with order status updates
+- Stock control with low stock warning
+- Mobile responsive design
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Used
 
-## Expanding the ESLint configuration
+- React
+- Tailwind CSS
+- Firebase Authentication
+- Cloud Firestore
+- Firebase Hosting
+- Cloudinary for product images
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run Locally
+
+```bash
+npm install
+npm run dev
+```
+
+```
+
+You will need your own Firebase project and a `.env` file with your Firebase keys to run this project.
+
+## Made By
+
+M.AHSAN
+```
