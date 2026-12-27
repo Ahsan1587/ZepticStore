@@ -34,11 +34,8 @@ npm install
 npm run dev
 ```
 
-```
-
 You will need your own Firebase project and a `.env` file with your Firebase keys to run this project.
 
 ## Made By
 
 M.AHSAN
-```
